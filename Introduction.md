@@ -34,10 +34,10 @@ To make the code compileable, the following requirements have to be met:
 
 Example code on Windows:
 
-> cd nfengine // go to root of repository  
-> mklink /J Deps "path-to-nfEngineDeps"  
-> cd nfEngineTest  
-> mklink /J Data "path-to-nfEngineTestData"  
+> `cd nfengine // go to root of repository`  
+> `mklink /J Deps "path-to-nfEngineDeps"`  
+> `cd nfEngineTest`  
+> `mklink /J Data "path-to-nfEngineTestData"`  
 
 Documentation
 -------------
@@ -120,10 +120,10 @@ Commit message format
 
 Commit messages should keep a simple, standard format. Title (first line of commit message) should describe briefly what change does. Then contributor should write more detailed description of committed change. Example commit message is provided below:
 
-> Fix memory leaks in nfCommon Math module
+> `Fix memory leaks in nfCommon Math module`
 > 
-> This commit fixes memory leaks which occured when using NFE::Common::Vector. Leaks
-> occured due to not freed memory in Vector destructor.
+> `This commit fixes memory leaks which occured when using NFE::Common::Vector. Leaks`  
+> `occured due to not freed memory in Vector destructor.`
 
 
 Pull request description format
@@ -136,12 +136,12 @@ After finishing a change a pull request should be properly described. Descriptio
   
 Example pull request description:
 
-> [#00] Improvements to nfCommon Math module
+> `[#00] Improvements to nfCommon Math module`
 >
-> This change improves some of Math module functions in nfCommon:
-> * Vector performance is sped up on some CPUs by using AVX instruction set
-> * Matrix memory management is optimized
+> `This change improves some of Math module functions in nfCommon:`  
+> `* Vector performance is sped up on some CPUs by using AVX instruction set`  
+> `* Matrix memory management is optimized`
 > 
-> Verification:
-> Build, run nfCommonTest on CPU with AVX instructions - there should be new test
-> category "nfCommonMathAVXTest", all tests should pass.
+> `Verification:`  
+> `Build, run nfCommonTest on CPU with AVX instructions - there should be new test`  
+> `category "nfCommonMathAVXTest", all tests should pass.`
