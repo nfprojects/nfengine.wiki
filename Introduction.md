@@ -1,31 +1,91 @@
-Introduction
-===============
+nfEngine
+========
 
-nfEngine is an open source 3D game engine.
+The main purpose of this project is to create an open-source, multi-platform, efficient and universal 3D game engine. At the moment the engine is in early development state and supports Windows platform only (with Direct3D 11 renderer). Detailed list of features can be found in a section below.
 
-*TODO: fill this section*
-
-Contents
+Features
 --------
 
-This document consists of following sections (in order of appearance in file):
+**Note:** the features marked in *italics* are planned.
 
-- Dependencies
-- Documentation
-- Formatting
-- Issue tracking
-- Workflow and branching
-- Commit message format
-- Pull request description format
+**General:**
+
+* Written in C++
+* Portability: Windows, *Linux, MacOS*
+* Verbose logging
+* Custom math library based on SSE
+* *Advanced scripting (deep configuration, scene modification, resources generation, etc.)*
+
+**Resources:**
+
+* Multithreaded, asynchronous loading
+* Virtual file system
+* Supported resource types: Texture, Material, Mesh, Collision shape
+* *Resource file modification detection*
+* *Memory usage control, garbage collector*
+
+**Scene management:**
+
+* Infinite worlds
+* Component-entity design
+* Supported components: Mesh, Light, Body, Camera, *SoundSource, Particle Emitter*
+* Scene serialization
+* Rigid body physics
+* *Multithreaded streaming & procedural generation*
+
+**Rendering:**
+
+* Switchable renderers: Direct3D 11, *OpenGL 4.4*
+* Multithreaded pipeline
+* Deferred shading
+* Dynamic lights and shadows
+* Advanced postprocess
+
+Directory structure
+-------------------
+
+The engine's root directory looks as follows:
+
+* **Bin** - compiled binaries
+* **Logs** - various logs
+* **nfEngine** - main engine's code directory
+    * **nfCommon** - common utilities library that could be used outside the engine
+    * **nfCommonTest** - unit tests for nfCommon
+    * **nfCore** - the engine's core
+    * **nfCoreTest** - unit tests for nfCore
+    * **nfRendererD3D11** - Direct3D 11 renderer implementation
+        * **Shaders** - HLSL shaders for Direct3D 11 renderer
+    * **Tools**
+        * **CollisionShapeConverter** - OBJ to engine's physics collision shape format converter
+        * **FastMeshConverter** - OBJ to engine's model format converter
+        * **PackerTool** - command line utility for PAK files creation
+* **nfEngineDeps** - engine's dependencies directory. See "Dependencies" section for more information
+* **nfEngineTest** - demo application
+* **Obj** - temporary compilation objects
+* **Scripts** - miscellaneous batch and bash scripts
+* **ShaderCache** and **ShaderCache_Debug** - compiled shaders
 
 Dependencies
 ------------
+
+The engine is dependent on following libraries:
+
+- [AntTweakBar](http://anttweakbar.sourceforge.net/doc/) - simple, temporary GUI
+- [Bullet Physics Library](http://bulletphysics.org/wordpress/) - physics engine
+- [FreeType](http://www.freetype.org/freetype2/) - fonts rendering
+- [libpng](http://www.libpng.org/pub/png/libpng.html) - PNG files decoding
+- [jpgd](https://code.google.com/p/jpgd/) - JPEG decoding
+- [RapidXml](http://rapidxml.sourceforge.net/) - XML parsing
+- [rapidjson](https://code.google.com/p/rapidjson/) - JSON parsing
+- [zlib](http://www.zlib.net/) - libpng and FreeType dependency, will be used to compress/decompress files in the future
+- [model_obj](http://www.dhpoware.com/demos/glObjViewer.html) - OBJ model files parsing
+- [Google Test](https://code.google.com/p/googletest/) - unit tests framework
 
 To make the code compileable, the following requirements have to be met:
 
 1. Installed Visual Studio 2013.
 2. Installed DirectX SDK.
-3. Downloaded external dependencies from [here](https://drive.google.com/drive/u/0/#folders/0B66mya2agFOEd0RJUWx1aDZ6Ym8)
+3. Downloaded external dependencies from [here](http://drive.google.com/open?id=0B66mya2agFOEd0RJUWx1aDZ6Ym8)
     * **"Deps"** directory created in repository root with content copied from subfolder **nfEngineDeps**
     * **"Data"** directory created in **"nfEngineTest"** with content copied from subfolder **nfEngineTestData**
     * **NOTE:** it is convenient to use Google Drive application to synchronize these folders automatically (by adding this folder to your drive) and create symbolic links to them:
@@ -34,10 +94,12 @@ To make the code compileable, the following requirements have to be met:
 
 Example code on Windows:
 
-> `cd nfengine // go to root of repository`  
-> `mklink /J Deps "path-to-nfEngineDeps"`  
-> `cd nfEngineTest`  
-> `mklink /J Data "path-to-nfEngineTestData"`  
+```
+cd nfengine // go to root of repository
+mklink /J Deps "path-to-nfEngineDeps"
+cd nfEngineTest
+mklink /J Data "path-to-nfEngineTestData"
+```
 
 Documentation
 -------------
@@ -53,11 +115,24 @@ ArtisticStyle can be downloaded [here](http://astyle.sourceforge.net/).
 
 Basic coding guidelines:
 
-* Code is written in Allman style.
+* Code is written in [Allman style](http://en.wikipedia.org/wiki/Indent_style#Allman_style).
 * We use spaces to indent parts of code. Each indentation takes 4 spaces. Mixed tabs and spaces are forbidden.
 * To make code reviewing easier, keep max 100 chars per line. Exceptions to that rule might occur if it is absolutely necessary, depending on the situation (keep in mind, some legacy code in the repository might not follow this rule).
 * Each source file should have a doxygen boilerplate which will briefly describe what this module does. This rule applies to header files as well.
-* Use two newlines to separate chunks of code in one file (eg. to split constants from function/method definitions, to split boilerplate from rest of the file, or to split namespaces).
+* Use two newlines to separate chunks of code in one file (e.g. to split constants from function/method definitions, to split boilerplate from rest of the file, or to split namespaces).
+* Naming rules:
+    * **camelCase**, e.g.: ``int fontSize;``
+    * **Begin with lower case:** local variables, public class members, function arguments.
+    * **Begin with Upper case:** namespace names, class/structure/union/enum names, function/method names.
+    * Add "m" prefix before private and protected class member names, e.g.: ``int mWidth;``.
+    * Add "g" prefix before global variable names.
+    * Write preprocessor macros using upper case only, e.g.: ``#define LOG_ERROR(x) ...``.
+    * Don't use Hungarian notation!
+* File naming rules:
+    * Begin with upper case.
+    * Use proper extension: *cpp* if it's C++ source file, *hpp* if it's C++ header, etc.
+* Miscellaneous:
+    * Write comments using [Doxygen](http://www.stack.nl/~dimitri/doxygen/manual/docblocks.html) style.
 
 Issue tracking
 --------------
@@ -79,7 +154,7 @@ Usually issues are added by owners and categorized according with three labels:
     * medium
     * huge
 
-Additionall rules applied to labelling issues:
+Additional rules applied to labelling issues:
 
 1. Issues labeled as **"new feature"** or **"enhancement"** label can additionally have a **"proposal"** label. Such issues are most probably not completely defined, might be a subject to change and should not be assigned to anyone until **"proposal"** label disappears. Removal of **"proposal"** will happen only after a discussion with project owners, or after completion of issue.
 2. Issues labeled with **"bug"** label don't need to be tagged with estimate label if reporter cannot perform such estimation.
@@ -91,26 +166,16 @@ Issues crucial to project, usually related to one specific goal, are categorized
 Workflow and branching
 ----------------------
 
-Working on nfEngine revolves around "long-running branches" Git workflow. See [Pro Git book](http://git-scm.com/book/en/Git-Branching-Branching-Workflows) for more info. 
-
 nfEngine project contains two main long-running branches with code:
 
 * **Branch "master"** - here is kept latest stable version of nfEngine, guaranteed to work. On this branch no new changes are committed - it should contain only merge commits with version change.
 * **Branch "devel"** - this branch is main development branch used to contribute new changes.
 
-Each change (related to issue in GitHub) should have its own branch on which all changes should be kept. After committing a change, contributor should create a pull request to devel branch and begin code review process this way. After certain conditions are met, changes are merged to devel branch, and in upcoming release to master branch.
+Since the end of October, review of nfEngine commits is moved to GerritHub. All review should be done there - pull requests coming from GitHub will be automatically rejected.
 
-Owners and trusted contributors can work directly on main nfEngine repository. Contributors new to the project must fork the repository. Contributor should create a pull request to devel branch after resolving an issue.
+Change will be merged only when it will pass code review and verification process, and when provided change will be mergeable to devel branch without conflicts.
 
-When working on an issue, make sure your remote branch name relates to resolved issue in some way. In short terms:
-
-* Branch names like **"aaa"**, **"temp"**, **"work"**, **"devel2"** etc. don't tell much about the issue and pull requests from such branches will be closed without reviewing the change.
-* Branch names like **"fix-memleaks"**, **"add-threadpool-test"**, **"update-readme"** etc. are more than welcome and help owners of repository to get around what such change is about. Though, make sure the branch name is not too long.
-* In some situations (especially when branch name might be too long) contributor can name a feature branch according to **"issue-X"** scheme, where X is the number of the issue.
-
-Pull request will be merged only when it will pass code review and verification process, and when provided change will be mergeable to devel branch without conflicts.
-
-Direct commits to devel and master branch are forbidden and will be deleted immediately by project owners.
+Changes to master branch are forbidden and will be rejected immediately by project owners.
 
 Large changes (more than 500 lines affected) should be split in multiple commits to make review process easier.
 
@@ -118,30 +183,16 @@ Large changes (more than 500 lines affected) should be split in multiple commits
 Commit message format
 ---------------------
 
-Commit messages should keep a simple, standard format. Title (first line of commit message) should describe briefly what change does. Then contributor should write more detailed description of committed change. Example commit message is provided below:
+Commit messages should keep a simple, standard format. Title (first line of commit message) should describe briefly what change does. Then contributor should write more detailed description of committed change and way to verify provided change. Example commit message is provided below:
 
-> `Fix memory leaks in nfCommon Math module`
-> 
-> `This commit fixes memory leaks which occured when using NFE::Common::Vector. Leaks`  
-> `occured due to not freed memory in Vector destructor.`
+```
+Fix memory leaks in nfCommon Math module
 
+This commit fixes memory leaks which occurred when using NFE::Common::Vector. Leaks
+occurred due to not freed memory in Vector destructor.
 
-Pull request description format
--------------------------------
+Verification:
+Build, run tests using valgrind - no leaks should occur.
+```
 
-After finishing a change a pull request should be properly described. Description of pull request should be formatted in commit message format, however with two major changes:
-
-* Contributor should add **[#X]** field to title of pull request and replace X with issue number related to created pull request.
-* Contributor should add information to pull request about verification of created change. Such information should give detailed instruction to reviewers what should be done to test the change.
-  
-Example pull request description:
-
-> `[#00] Improvements to nfCommon Math module`
->
-> `This change improves some of Math module functions in nfCommon:`  
-> `* Vector performance is sped up on some CPUs by using AVX instruction set`  
-> `* Matrix memory management is optimized`
-> 
-> `Verification:`  
-> `Build, run nfCommonTest on CPU with AVX instructions - there should be new test`  
-> `category "nfCommonMathAVXTest", all tests should pass.`
+If needed, change can be split into multiple sub-changes. These changes should depend on each other and appropriate information should be provided in commit message with [PATCH x/y] tag.
