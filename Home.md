@@ -1,7 +1,7 @@
 # nfEngine Project Wiki
 Welcome to the nfEngine wiki!
 
-Before you begin exploration our project and this Wiki, we strongly recommend to read [Introduction page](https://github.com/nfprojects/nfengine/wiki/Introduction). This will give you brief overview of what is happening in the project.
+Before you begin exploration our project and this Wiki, we strongly recommend reading [Introduction page](https://github.com/nfprojects/nfengine/wiki/Introduction). This will give you a brief overview of what is happening in the project and how to build it.
 
 If you want to see how the project is working, download it, build and launch [nfEngineDemo](https://github.com/nfprojects/nfengine/wiki/nfEngineDemo---Description) or [nfRendererDemo](https://github.com/nfprojects/nfengine/wiki/nfRendererDemo---Description), which are our main test applications used for Engine development.
 
