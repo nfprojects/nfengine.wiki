@@ -1,7 +1,7 @@
 # Platform-specific code
-To allow compilation on multiple platforms, nfEngine follows guidelines, which are listed below:
+Currently nfEngine supports two platforms - Windows and Linux (most preferable distribution and the one used to verify the project is latest Fedora version). To allow compilation on multiple platforms, nfEngine follows some minor guidelines.
 
-## Which modules should be multi-platform
+## Which modules are multi-platform
 The only multi-platform modules should be the ones on the lowest level. Current modules containing platform-specific code are:
 * **nfCommon**
 * **nfRendererOGL4**
