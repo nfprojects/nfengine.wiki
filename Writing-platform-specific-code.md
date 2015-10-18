@@ -1,5 +1,5 @@
-# Writing platform-specific code
-To allow compilation on multiple platforms, nfEngine follows listed below guidelines:
+# Platform-specific code
+To allow compilation on multiple platforms, nfEngine follows guidelines, which are listed below:
 
 ## Which modules should be multi-platform
 The only multi-platform modules should be the ones on the lowest level. Current modules containing platform-specific code are:
