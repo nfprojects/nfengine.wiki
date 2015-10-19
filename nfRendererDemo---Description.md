@@ -1,6 +1,6 @@
 # nfRendererDemo
 
-One of the main applications used to test nfEngine's rendering backends is nfRendererDemo. The program consists of simple scenes, which test different Renderer interfaces and backends. It is a key component to verify whether Renderer interfaces are fully operational and it is designed to be used as a point of reference when writing new Renderer backend.
+One of the main applications used to test nfEngine's rendering backends is nfRendererDemo. The program consists of simple scenes, which test different Renderer interfaces and backends. It is a key component to verify whether Renderer interfaces are fully operational. It is also designed to be used as a point of reference when writing new Renderer backend.
 
 ## Controls
 
