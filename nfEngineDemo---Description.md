@@ -9,10 +9,7 @@ nfEngineDemo heavily relies on large-file resources, which are by default not av
 ##Controls
 
 * Scene selection controls:
-  * 0 - Basic Scene
-  * 1 - Performance Scene
-  * 2 - Sponza
-  * 3 - Minecraft
+  * 0-9 - recreate scene for the current window
 * Movement controls (enabled when Left Mouse Button is held):
   * W/S - move forward/backward
   * A/D - strafe left/right
@@ -24,7 +21,7 @@ nfEngineDemo heavily relies on large-file resources, which are by default not av
   * T - Place orange Spot Light at current camera position and orientation
   * V - Switch secondary view on/off
   * C - Match secondary view camera transform to primary view camera transform
-  * N - Open new window
+  * N - Open new window (the new window show's the same scene as the old one)
 
 ##Design
 
@@ -32,7 +29,7 @@ nfEngineDemo is divided into separate scenes, each consisting of different resou
 
 ##Scenes
 
-Following describes specific scenes available in nfEngineDemo.
+Following describes specific scenes currently available in nfEngineDemo.
 
 ###Basic (0)
 
@@ -44,7 +41,7 @@ Similar to Basic Scene, however the room mentioned above is multiplied and set i
 
 ###Sponza (2)
 
-The common Sponza scene, also known as The Atrium Sponza Palace. The scene was modeled by Crytek and is available for free download [on Crytek website](http://www.crytek.com/cryengine/cryengine3/downloads). Used mainly for more balanced performance testing (lower load than Performance Scene, however much higher than Basic Scene).
+The common Sponza scene, also known as The Atrium Sponza Palace. The scene was modeled by Crytek and is available for free download [on Crytek website](http://www.crytek.com/cryengine/cryengine3/downloads). Used mainly for GPU performance testing.
 
 ###Minecraft (3)
 
