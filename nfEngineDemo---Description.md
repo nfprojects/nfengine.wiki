@@ -21,7 +21,7 @@ nfEngineDemo heavily relies on large-file resources, which are by default not av
   * T - Place orange Spot Light at current camera position and orientation
   * V - Switch secondary view on/off
   * C - Match secondary view camera transform to primary view camera transform
-  * N - Open new window (the new window show's the same scene as the old one)
+  * N - Open new window (the new window shows the same scene as the old one)
 
 ##Design
 
