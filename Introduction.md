@@ -92,12 +92,11 @@ Building the project - Windows
 
 To make the code compileable, the following requirements have to be met:
 
-1. Installed Visual Studio 2013.
-2. Installed DirectX SDK.
-3. Pulled external dependencies from [here](http://www.github.com/nfprojects/nfenginedeps)
+1. Installed Visual Studio 2015 with Windows SDK.
+2. Pulled external dependencies from [here](http://www.github.com/nfprojects/nfenginedeps)
     * **"nfEngineDeps"** directory will be created by using git submodules inside repo - fetch its contents by using `git submodule init && git submodule update` command
     * **NOTE:** Dependencies need to be built separately from engine. See README.md inside nfEngineDeps repo for more info.
-4. Downloaded resources from [here](http://drive.google.com/open?id=0B66mya2agFOEd0RJUWx1aDZ6Ym8)
+3. Downloaded resources from [here](http://drive.google.com/open?id=0B66mya2agFOEd0RJUWx1aDZ6Ym8)
     * **"Data"** directory created in **"nfEngineTest"** with content copied from subfolder **nfEngineTestData**
     * **NOTE:** it is convenient to use Google Drive application to synchronize resources automatically (by adding this folder to your drive) and create symbolic link to them.
 
