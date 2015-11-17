@@ -1,4 +1,5 @@
 * [Home](https://github.com/nfprojects/nfengine/wiki)
+* [Features](https://github.com/nfprojects/nfengine/wiki/nfEngine-Features)
 * Development
   * [Introduction](https://github.com/nfprojects/nfengine/wiki/Introduction)
   * [Contribution](https://github.com/nfprojects/nfengine/wiki/Contribution)
