@@ -1,6 +1,3 @@
-nfEngine Features
---------
-
 **Note:** the features marked in *italics* are planned.
 
 **General:**
