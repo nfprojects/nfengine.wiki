@@ -11,8 +11,6 @@ The engine's root directory looks as follows:
     * **nfCommonPerfTest** - performance tests for nfCommon
     * **nfCore** - the engine's core
     * **nfCoreTest** - unit tests for nfCore
-    * **nfRenderer** - renderer (Direct3D 11 implementation, legacy)
-        * **Shaders** - HLSL shaders for Direct3D 11 renderer
     * **Tools**
         * **CollisionShapeConverter** - OBJ to engine's physics collision shape format converter
         * **FastMeshConverter** - OBJ to engine's model format converter
@@ -23,18 +21,17 @@ The engine's root directory looks as follows:
         * **nfRendererOGL4** - OpenGL 4 low-level renderer implementation
     * **nfRendererDemo** - demo application used for renderers testing
     * **nfRendererTest** - unit test for renderers
-* **nfEngineDeps** - engine's dependencies directory. See "Dependencies" section for more information
+* **nfEngineDeps** - engine's dependencies directory (git submodule). See "Dependencies" section for more information
 * **nfEngineDemo** - demo application
 * **Obj** - temporary compilation objects
 * **Scripts** - miscellaneous batch and bash scripts
-* **ShaderCache** and **ShaderCache_Debug** - compiled shaders
 
 Dependencies
 ------------
 
 The engine is dependent on following libraries:
 
-- [AntTweakBar](http://anttweakbar.sourceforge.net/doc/) - simple, temporary GUI
+- [ImGui](https://github.com/ocornut/imgui) - simple in-engine GUI
 - [Bullet Physics Library](http://bulletphysics.org/wordpress/) - physics engine
 - [FreeType](http://www.freetype.org/freetype2/) - fonts rendering
 - [libpng](http://www.libpng.org/pub/png/libpng.html) - PNG files decoding
