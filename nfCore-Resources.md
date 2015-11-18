@@ -16,10 +16,14 @@ Hold set of linked shader programs with different macro values (read from JSON f
 Set of attributes defining renderer’s material properties - colors, textures, shader, etc. Read from JSON file.
 
 ## Mesh
-Consists of vertex and index buffer and list of submeshes (index buffer ranges that have common file). Read from NFM/JSON file.
+Consists of vertex and index buffer and list of submeshes (index buffer ranges that have common file). A Mesh can also contain bones and their animations.
+Read from NFM/JSON file.
 
 ## CollisionShape
-Describes 3D shape used for collision detection. It can hold triangle mesh (for static bodies) or set of convex shapes (for dynamic bodies). Read from NFCS/JSON file.
+Describes 3D shape used for collision detection. It can hold triangle mesh (for static bodies) or set of convex shapes (for dynamic bodies). Read from NFCS/JSON file. Collision Shape can be used as BodyComponent and Trigger shape.
+
+## ParticleMaterial
+Describles properties of emitted particles form a Particle Emitter.
 
 ## SoundSample
 Finite, decoded audio sample. Read from WAV/OGG Vorbis/AAC files.
