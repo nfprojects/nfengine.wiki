@@ -8,31 +8,37 @@ Responsible for updating entity transform (position and orientation) and managin
 Used components: Transform.
 
 ## PhysicsSystems
-Responsible  for physics simulation.
+Responsible  for physics simulation (thanks to Bullet Physics) and generation of collision events.
 
 Used components: Transform, Body, Collidable, ForceField.
 
 ## RendererSystems
 Responsible for handling all renderable components and communicating with high level renderer.
 
-Used components: Transform, Mesh, Light, Camera.
+Used components: Transform, Mesh, Light, Camera, Body.
 
-## EventSystems
+## EventSystems (TODO)
 Responsible for handling, filtering and dispatching events.
 
-Used components: Trigger, Body.
+Supported events:
+* BodyComponent collision,
+* TriggerComponent activation (an entity with TransformComponent enters/leaves, BodyComponent's shape collides with trigger area),
+* Scene Segment switch.
 
-## SoundSystems
-Responsible for audio playback.
+## SoundSystems (TODO)
+Responsible for audio playback. Implements internal in-game mixer:
+* inputs can be: sound stream, SoundListenerComponent,
+* outputs can be: speakers, SoundSource,
+* simple effects: filter/equalizer, delay, reverb, etc.
 
-Used components: Transform, SoundSource, SoundListener.
+Used components: Transform, SoundSource, SoundListener, Body.
 
-## ParticleSystems
-Responsible for spawning and managing particles.
+## ParticleSystems (TODO)
+Responsible for spawning and managing all particles. Also, prepares particle geometry for rendering.
 
 Used components: Transform, Emitter.
 
-## SegmentSystems
+## SegmentSystems (TODO)
 Responsible for scene segments management:
 * monitoring camera positions,
 * loading new segments / unloading not needed segments,
