@@ -31,6 +31,8 @@ Responsible for audio playback. Implements internal in-game mixer:
 * outputs can be: speakers, SoundSource,
 * simple effects: filter/equalizer, delay, reverb, etc.
 
+Simulates sound propagation (occlusion, Doppler effect, etc.).
+
 Used components: Transform, SoundSource, SoundListener, Body.
 
 ## ParticleSystems (TODO)
