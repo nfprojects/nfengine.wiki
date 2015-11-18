@@ -7,7 +7,7 @@
 * Test applications
   * [nfRendererDemo](https://github.com/nfprojects/nfengine/wiki/nfRendererDemo---Description)
   * [nfEngineDemo](https://github.com/nfprojects/nfengine/wiki/nfEngineDemo---Description)
-* [nfCore Documentation](https://github.com/nfprojects/nfengine/wiki/nfCore)
+* [nfCore Documentation](https://github.com/nfprojects/nfengine/wiki/nfCore-Documentation)
   * [Resources](https://github.com/nfprojects/nfengine/wiki/nfCore-Resources)
   * [Components](https://github.com/nfprojects/nfengine/wiki/nfCore-Components)
   * [Systems](https://github.com/nfprojects/nfengine/wiki/nfCore-Systems)
