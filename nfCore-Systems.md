@@ -17,7 +17,7 @@ Responsible for handling all renderable components and communicating with high l
 
 Used components: Transform, Mesh, Light, Camera, Body.
 
-## EventSystems (TODO)
+## EventSystems (_Not implemented_)
 Responsible for handling, filtering and dispatching events.
 
 Supported events:
@@ -25,7 +25,7 @@ Supported events:
 * TriggerComponent activation (an entity with TransformComponent enters/leaves, BodyComponent's shape collides with trigger area),
 * Scene Segment switch.
 
-## SoundSystems (TODO)
+## SoundSystems (_Not implemented_)
 Responsible for audio playback. Implements internal in-game mixer:
 * inputs can be: sound stream, SoundListenerComponent,
 * outputs can be: speakers, SoundSource,
@@ -35,12 +35,12 @@ Simulates sound propagation (occlusion, Doppler effect, etc.).
 
 Used components: Transform, SoundSource, SoundListener, Body.
 
-## ParticleSystems (TODO)
+## ParticleSystems (_Not implemented_)
 Responsible for spawning and managing all particles. Also, prepares particle geometry for rendering.
 
 Used components: Transform, Emitter.
 
-## SegmentSystems (TODO)
+## SegmentSystems (_Not implemented_)
 Responsible for scene segments management:
 * monitoring camera positions,
 * loading new segments / unloading not needed segments,
