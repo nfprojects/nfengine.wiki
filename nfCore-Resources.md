@@ -22,14 +22,14 @@ Read from NFM/JSON file.
 ## CollisionShape
 Describes 3D shape used for collision detection. It can hold triangle mesh (for static bodies) or set of convex shapes (for dynamic bodies). Read from NFCS/JSON file. Collision Shape can be used as BodyComponent and Trigger shape.
 
-## ParticleMaterial
+## ParticleMaterial (_Not implemented_)
 Describles properties of emitted particles form a Particle Emitter.
 
-## SoundSample
+## SoundSample (_Not implemented_)
 Finite, decoded audio sample. Read from WAV/OGG Vorbis/AAC files.
 
-## Script
+## Script (_Not implemented_)
 Lua/Python/etc. script.
 
-## SceneSegmentDescriptor
+## SceneSegmentDescriptor (_Not implemented_)
 Describes scene segment - part of a scene. Consist of list of all entities, components, etc. Read from JSON file.
