@@ -29,14 +29,13 @@ Rendering is performed with a help of View class, which contains:
  * post-processing parameters.
 
 
-A View rendering is divided into multiple stages:
+A View rendering is divided into multiple stages (_Not implemented fully_):
 * 3D rendering - normal view of a scene,
 * pre GUI rendering (affected by the post-processing),
 * postprocess rendering,
 * post GUI rendering (not affected by the post-processing.
 
-
 Using of all the stages is not obligatory. Examples:
 * Minimalist: 3D rendering only.
 * Traditional scenario: 3D rendering + postprocess rendering + GUI rendering,
-* TFancy GUI:  GUI rendering + postprocess rendering.
+* Fancy GUI:  GUI rendering + postprocess rendering.
