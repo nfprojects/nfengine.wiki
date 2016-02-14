@@ -14,3 +14,4 @@
   * [Renderer](https://github.com/nfprojects/nfengine/wiki/nfCore-Renderer)
 * Meeting summaries
   * [12.11.2015](https://github.com/nfprojects/nfengine/wiki/12.11.2015---Meet-Summary)
+  * [05.02.2016](https://github.com/nfprojects/nfengine/wiki/05.02.2016-Meet-Summary)
