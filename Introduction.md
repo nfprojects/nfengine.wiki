@@ -61,6 +61,8 @@ To make the code compilable, the following requirements have to be met:
     * A script called **syncher.py** allows for quick synchronization with our FTP server. Launch it while being on root repo directory with `Scripts\syncher.py init` to download all the data on one go.
     * After building the Engine, resources must be processed to Core-readible format. For that purpose there is a **ResourceManager** tool, which will process all downloaded files on one go. After downloading our resources and building the Engine, remember to launch `ResourceManager.exe` binary.
 
+If there is a need to debug Vulkan Renderer, also remember to install [LunarG's Vulkan SDK for Windows](https://lunarg.com/vulkan-sdk/)
+
 
 Building the project - Linux
 ----------------------------
