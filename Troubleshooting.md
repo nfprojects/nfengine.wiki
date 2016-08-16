@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Following document gathers all probable issues and problems that might happen when setting up the project, and how to solve them.
+Following document gathers all known issues and problems that might happen when setting up the project and provides information on how to solve them.
 
 ## nfRendererVk
 
