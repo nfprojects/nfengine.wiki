@@ -58,8 +58,8 @@ To make the code compilable, the following requirements have to be met:
     * **"nfEngineDeps"** directory will be created by using git submodules inside repo - fetch its contents by using `git submodule update --init` command
     * **NOTE:** Dependencies need to be built separately from engine. See README.md inside nfEngineDeps repo for more info.
 3. Downloaded resources from [our FTP server](ftp://nfprojects.org/)
-    * A script called **syncher.py** allows for quick synchronization with our FTP server. Launch it while being on root repo directory with `Scripts\syncher.py init` to download all the data on one go.
-    * After building the Engine, resources must be processed to Core-readible format. For that purpose there is a **ResourceManager** tool, which will process all downloaded files on one go. After downloading our resources and building the Engine, remember to launch `ResourceManager.exe` binary.
+    * A script called **syncher.py** allows for quick synchronization with our FTP server. Launch it with `syncher.py init` to download all the data in one go.
+    * After building the Engine, resources must be processed to Core-readable format. For that purpose there is a **ResourceManager** tool, which will process all downloaded files on one go. After downloading our resources and building the Engine, remember to launch `ResourceManager.exe` binary.
 
 If there is a need to debug Vulkan Renderer, also remember to install [LunarG's Vulkan SDK for Windows](https://lunarg.com/vulkan-sdk/)
 
